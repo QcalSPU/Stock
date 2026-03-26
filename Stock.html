@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Check (Daily)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 900px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5c3c24; /* สีน้ำตาลเข้มจากโลโก้ */
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .stock-check-title {
+            background-color: #5c3c24;
+            color: #ffffff;
+            padding: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        /* สำหรับหัวข้อที่อยู่ด้านซ้าย */
+        th.left-align {
+            text-align: left;
+            width: 20%;
+        }
+
+        /* ช่องที่อนุญาตให้กรอกข้อมูลได้ */
+        input[type="text"], input[type="number"], input[type="date"] {
+            width: calc(100% - 20px); /* ลบ padding */
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* ให้ padding อยู่ในความกว้าง */
+            font-size: 16px;
+        }
+
+        /* ช่องที่ไม่สามารถแก้ไขได้ */
+        td.non-editable {
+            background-color: #fafafa;
+            color: #666;
+        }
+
+        /* ตกแต่งสีพื้นหลังคอลัมน์ "จำนวนคงเหลือ" */
+        td.qty-remaining {
+            background-color: #ffe4d1; /* สีส้มอ่อน */
+        }
+
+        /* ตกแต่งสีพื้นหลังคอลัมน์ "หมายเหตุ" */
+        td.remarks {
+            background-color: #d1f1ff; /* สีฟ้าอ่อน */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Leisure</h1>
+    <div class="stock-check-title">Stock Check ( Daily )</div>
+
+    <table>
+        <tr>
+            <th class="left-align">วันที่</th>
+            <td colspan="4"><input type="date"></td>
+        </tr>
+        <tr>
+            <th class="left-align">ผู้ตรวจ</th>
+            <td colspan="4"><input type="text" placeholder="ชื่อ-นามสกุล"></td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ลำดับที่</th>
+                <th>ผลิตภัณฑ์</th>
+                <th>หน่วยสินค้า</th>
+                <th>จำนวนคงเหลือ</th>
+                <th>หมายเหตุ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="non-editable">1</td>
+                <td class="non-editable">กาแฟ</td>
+                <td class="non-editable">ถุง</td>
+                <td class="qty-remaining"><input type="number" min="0"></td>
+                <td class="remarks"><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="non-editable">2</td>
+                <td class="non-editable">วิปครีม</td>
+                <td class="non-editable">กล่อง</td>
+                <td class="qty-remaining"><input type="number" min="0"></td>
+                <td class="remarks"><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="non-editable">3</td>
+                <td class="non-editable">มัทฉะ</td>
+                <td class="non-editable">ถุง</td>
+                <td class="qty-remaining"><input type="number" min="0"></td>
+                <td class="remarks"><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="non-editable">4</td>
+                <td class="non-editable">แก้ว</td>
+                <td class="non-editable">ใบ</td>
+                <td class="qty-remaining"><input type="number" min="0"></td>
+                <td class="remarks"><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="non-editable">5</td>
+                <td class="non-editable">ไซรัป</td>
+                <td class="non-editable">ขวด</td>
+                <td class="qty-remaining"><input type="number" min="0"></td>
+                <td class="remarks"><input type="text"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
